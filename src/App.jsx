@@ -35,6 +35,12 @@ const SECTIONS = [
         url: "https://aboutuscoffee.github.io/aboutus-freezer-stock/",
       },
       {
+        icon: "icon-wishlist.svg",
+        name: "買ってほしい物リスト",
+        desc: "購入依頼・発注チェック",
+        url: "https://aboutuscoffee.github.io/aboutus-wishlist/",
+      },
+      {
         icon: "icon-events.svg",
         name: "イベント出店",
         desc: "イベント出店の管理",
