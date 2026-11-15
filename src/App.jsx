@@ -37,7 +37,7 @@ const SECTIONS = [
       {
         icon: "icon-wishlist.svg",
         name: "買ってほしい物リスト",
-        desc: "購入依頼・発注チェック",
+        desc: "購入依頼・購入済みチェック",
         url: "https://aboutuscoffee.github.io/aboutus-wishlist/",
       },
       {
