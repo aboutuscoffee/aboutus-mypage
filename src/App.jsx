@@ -209,6 +209,8 @@ export default function App() {
                 <a
                   key={app.url}
                   href={app.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex flex-col items-center gap-1.5 active:scale-95 transition"
                 >
                   <img
