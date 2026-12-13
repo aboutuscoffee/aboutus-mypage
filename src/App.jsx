@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const SECTIONS = [
   {
@@ -183,6 +183,12 @@ function Lock({ onUnlock }) {
 }
 
 export default function App() {
+  useEffect(() => {
+    if ('caches' in window) {
+      caches.keys().then(names => Promise.all(names.map(n => caches.delete(n))));
+    }
+  }, []);
+
   const [unlocked, setUnlocked] = useState(readUnlocked);
 
   if (!unlocked) return <Lock onUnlock={() => setUnlocked(true)} />;
