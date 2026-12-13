@@ -7,6 +7,26 @@
     <link rel="manifest" href="/aboutus-mypage/manifest.json" />
     <link rel="apple-touch-icon" href="/aboutus-mypage/apple-touch-icon.png" />
     <meta name="theme-color" content="#a8cc80" />
+    <script>
+      // 古いページがキャッシュに残っていて、もう無いファイルを読もうとして真っ白になるのを防ぐ。
+      // 読み込みに失敗したら、一度だけ新しいアドレスで開き直す。
+      window.addEventListener(
+        'error',
+        function (e) {
+          var t = e.target;
+          if (!t || (t.tagName !== 'SCRIPT' && t.tagName !== 'LINK')) return;
+          try {
+            if (sessionStorage.getItem('mypage-reloaded')) return;
+            sessionStorage.setItem('mypage-reloaded', '1');
+          } catch (_) {}
+          location.replace(location.pathname + '?v=' + Date.now());
+        },
+        true
+      );
+      window.addEventListener('load', function () {
+        try { sessionStorage.removeItem('mypage-reloaded'); } catch (_) {}
+      });
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { clearCacheAndReload, reloadIfOutdated } from "./fresh";
 
 const SECTIONS = [
   {
@@ -187,6 +188,13 @@ export default function App() {
     if ('caches' in window) {
       caches.keys().then(names => Promise.all(names.map(n => caches.delete(n))));
     }
+    // 起動時と、ホーム画面から戻ってきたときに、新しい版が出ていれば切り替える
+    reloadIfOutdated();
+    const onVisible = () => {
+      if (document.visibilityState === "visible") reloadIfOutdated();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
   }, []);
 
   const [unlocked, setUnlocked] = useState(readUnlocked);
@@ -195,7 +203,18 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#f5f8ef] flex flex-col items-center px-4 py-10">
-      <div className="text-center mb-8">
+      <div className="relative w-full max-w-sm text-center mb-8">
+        <button
+          onClick={clearCacheAndReload}
+          aria-label="キャッシュをクリアして開き直す"
+          title="キャッシュをクリアして開き直す"
+          className="absolute left-0 top-0 w-9 h-9 flex items-center justify-center rounded-xl border border-[#cfdcbc] text-[#7fae5e] active:scale-95 transition"
+        >
+          <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M20 12a8 8 0 1 1-2.3-5.6" />
+            <path d="M20 4v5h-5" />
+          </svg>
+        </button>
         <p className="text-2xl font-bold text-[#2f3a2b]">About Us Coffee</p>
         <p className="text-sm text-[#6f7f66] mt-1">Private</p>
       </div>
